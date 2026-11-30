@@ -37,6 +37,7 @@ function makeEvent(
     booking_template: '',
     payment_account: '',
     external_operator: false,
+    reminder_enabled: true,
     custom_fields: [],
     payment_method: PaymentMethod.BankTransfer,
     subscribers: [],

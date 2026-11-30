@@ -35,6 +35,7 @@ const notify = useNotifyStore()
 
 const selection = ref<Event>(JSON.parse(JSON.stringify(props.event)))
 selection.value.manager_recipients ??= []
+selection.value.reminder_enabled ??= true
 const valid = ref(false)
 const dateSelection = ref<'dates' | 'free_date'>(
   selection.value.custom_date != undefined ? 'free_date' : 'dates'
@@ -465,11 +466,18 @@ const rules = {
           :rules="rules.customFields"
         ></v-select>
       </v-col>
-      <v-col cols="12">
+      <v-col cols="12" sm="6">
         <v-checkbox
           label="Durchführung durch den Förderverein"
           density="compact"
           v-model="selection.external_operator"
+        ></v-checkbox>
+      </v-col>
+      <v-col cols="12" sm="6">
+        <v-checkbox
+          label="Erinnerungs-E-Mail an gebuchte Teilnehmer"
+          density="compact"
+          v-model="selection.reminder_enabled"
         ></v-checkbox>
       </v-col>
       <v-col cols="12">
