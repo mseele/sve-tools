@@ -24,6 +24,7 @@ export interface Event {
   alt_email_address?: string
   manager_recipients?: string[]
   external_operator: boolean
+  reminder_enabled: boolean
   custom_fields: EventCustomField[]
   payment_method: PaymentMethod
   subscribers?: EventSubscriber[]

@@ -13,6 +13,14 @@ A programme item the club offers — a fitness course or a one-off event. Moves
 through a lifecycle from Draft to Archived.
 _Avoid_: Course (a fitness course is still an **Event**)
 
+**Event Reminder** (Erinnerungs-E-Mail):
+The automated email to booked **Subscribers** shortly before an **Event**
+starts. The event edit form carries its on/off toggle, on by default; a
+duplicate inherits the setting of its template. Finished events carry no
+toggle — their send window has passed.
+_Avoid_: Manager reminder (an operational nudge to the event's configured
+recipients), payment reminder (about **Open Payments**)
+
 **Event Type**:
 The programme strand an **Event** belongs to: Fitness or Events.
 
