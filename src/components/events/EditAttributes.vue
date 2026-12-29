@@ -47,8 +47,10 @@ const loading = ref(false)
 const isDateToAddValid = computed(() => isValid(parseISO(dateToAdd.value)))
 
 const costPerDate = computed({
-  get: () => selection.value.cost_per_date,
-  set: (value) => (selection.value.cost_per_date = typeof value === 'number' ? value : undefined)
+  get: () => selection.value.cost_per_date ?? '',
+  set: (value) => {
+    selection.value.cost_per_date = value == null || value === '' ? undefined : String(value)
+  }
 })
 
 function itemsStatus() {
@@ -198,7 +200,8 @@ const rules = {
       val === 0 || (val != '' && Number(val) >= 0) || 'Eine positive Nummer wird benötigt'
   ],
   positiveNumber: [
-    (val: number) => val === undefined || val >= 0 || 'Eine positive Nummer wird benötigt'
+    (val: string | number | undefined) =>
+      val === undefined || Number(val) >= 0 || 'Eine positive Nummer wird benötigt'
   ],
   maxSubscribers: [
     (val: number) => {
@@ -381,7 +384,7 @@ const rules = {
           variant="outlined"
           density="compact"
           type="number"
-          v-model.number="selection.price_member"
+          v-model="selection.price_member"
           :rules="rules.requiredPositiveNumber"
         ></v-text-field>
       </v-col>
@@ -391,7 +394,7 @@ const rules = {
           variant="outlined"
           density="compact"
           type="number"
-          v-model.number="selection.price_non_member"
+          v-model="selection.price_non_member"
           :rules="rules.requiredPositiveNumber"
         ></v-text-field>
       </v-col>
@@ -401,7 +404,7 @@ const rules = {
           variant="outlined"
           density="compact"
           type="number"
-          v-model.number="costPerDate"
+          v-model="costPerDate"
           :rules="rules.positiveNumber"
         ></v-text-field>
       </v-col>

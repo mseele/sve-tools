@@ -4,6 +4,7 @@ import type {
   LifecycleStatus,
   UnpaidBooking,
   Event,
+  PartialEvent,
   EventCustomField,
   NewsTopic
 } from '@/types'
@@ -61,7 +62,7 @@ export async function loadEvents(status?: LifecycleStatus[], subscribers?: boole
   })
 }
 
-export async function updateEvent(event_id: string, update: Partial<Event>): Promise<Event> {
+export async function updateEvent(event_id: string, update: PartialEvent): Promise<Event> {
   const res = await fetch(`${backend_prefix}/admin/events/update`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...getAuthHeaders() },
