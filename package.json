@@ -11,6 +11,7 @@
     "type-check:tsrs": "tsrs -p tsconfig.app.json --noEmit --composite false",
     "lint": "oxlint",
     "format": "oxfmt",
+    "generate:types": "bun scripts/generateApiTypes.ts",
     "test": "vitest run",
     "release": "standard-version"
   },

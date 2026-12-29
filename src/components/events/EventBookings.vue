@@ -94,7 +94,7 @@ function finacialResult(event: Event) {
     } else {
       date_count = event.dates.length
     }
-    const event_cost = date_count * event.cost_per_date
+    const event_cost = date_count * Number(event.cost_per_date)
 
     const income = (event.subscribers || [])
       .filter((s) => s.enrolled)
@@ -108,7 +108,7 @@ function finacialResult(event: Event) {
 
 async function markPayed(subscriber: EventSubscriber) {
   try {
-    await markEventBookingAsPayed(subscriber.id)
+    await markEventBookingAsPayed(String(subscriber.id))
   } catch (error) {
     if (error !== null) {
       console.error(error)
@@ -126,7 +126,7 @@ function showMarkPayed(event: Event, subscriber: EventSubscriber) {
 }
 
 function displayCancelBookingDialog(subscriber: EventSubscriber) {
-  cancelBookingId.value = subscriber.id
+  cancelBookingId.value = String(subscriber.id)
   cancelBookingLoading.value = false
   cancelBookingDialog.value = true
 }
@@ -198,7 +198,7 @@ async function exportSepa(event: Event) {
       <v-data-table-virtual
         density="compact"
         :headers="getHeaders(event)"
-        :items="event.subscribers"
+        :items="event.subscribers ?? []"
         item-key="id"
         class="elevation-1"
         :item-class="subscriberClasses"

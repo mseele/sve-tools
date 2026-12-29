@@ -75,7 +75,7 @@ export function readEventMoney(event: Event): EventMoney {
     result:
       event.cost_per_date == undefined
         ? undefined
-        : expected - dateCount(event) * event.cost_per_date
+        : expected - dateCount(event) * Number(event.cost_per_date)
   }
 }
 

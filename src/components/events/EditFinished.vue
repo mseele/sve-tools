@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { loadEvents, sendParticipationConfirmation, updateEvent } from '@/api'
 import { useNotifyStore } from '@/stores/notify'
-import { LifecycleStatus, type Event, type EventSubscriber } from '@/types'
+import { LifecycleStatus, type Event, type EventSubscriber, type PartialEvent } from '@/types'
 import { format, parseISO } from 'date-fns'
 import { computed, onMounted, ref, watch } from 'vue'
 
@@ -51,7 +51,7 @@ onMounted(async () => {
     if (found?.subscribers) {
       subscribers.value = found.subscribers
     }
-    if (found?.manager_recipients !== undefined) {
+    if (found?.manager_recipients != null) {
       managerRecipients.value = [...found.manager_recipients]
     }
   } catch (error) {
@@ -84,7 +84,7 @@ async function sendConfirmation(onFinish: () => void) {
 
 async function closeEvent(onFinish: () => void) {
   try {
-    let update: Partial<Event> = { status: LifecycleStatus.Closed }
+    let update: PartialEvent = { status: LifecycleStatus.Closed }
     await updateEvent(props.event.id, update)
     notify.showSuccess('Das Event wurde erfolgreich geschlossen.')
     emit('success')
